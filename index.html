@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#011923">
+<title>Realty Services | Website & Digital Growth Proposal — Creative Tugs</title>
+<meta name="description" content="A walk-through for Realty Services: what Creative Tugs thinks, what you get, how the work runs, and why each fee is set the way it is.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#011923;--bg2:#061f28;--panel:#092630;--panel2:#0e3038;
+  --cream:#fcfcfc;--muted:#b7c0c2;--gold:#fdbd5b;--coral:#fb8c84;
+  --ink:#172329;--paper:#f3f1eb;--line:rgba(252,252,252,.14);
+  --sans:"DM Sans",Arial,sans-serif;
+  --top:64px;--dock:72px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--cream);font-family:var(--sans)}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer}
+a{text-decoration:none}
+img{max-width:100%;display:block}
+.deck{height:100dvh;display:grid;grid-template-columns:228px 1fr;grid-template-rows:var(--top) 1fr var(--dock);grid-template-areas:"rail top" "rail stage" "rail dock";background:var(--bg)}
+.rail{grid-area:rail;background:#00141c;border-right:1px solid rgba(253,189,91,.16);padding:18px 12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.rail-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--coral);font-weight:800;padding:6px 10px 10px}
+.rail button{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:transparent;border:0;border-radius:6px;padding:8px 10px;color:#c9d0d1;font-size:13px;line-height:1.3}
+.rail button span{color:var(--gold);font-size:10px;font-weight:800;letter-spacing:.06em;min-width:18px;padding-top:2px}
+.rail button.is-on,.rail button:hover{background:rgba(253,189,91,.1);color:#fff}
+.rail button.is-on{box-shadow:inset 2px 0 0 var(--gold)}
+.top{grid-area:top;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(1,25,35,.92);backdrop-filter:blur(12px);z-index:3}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand img{width:148px;height:40px;object-fit:contain;object-position:left center}
+.brand-meta{font-size:12px;color:var(--muted);white-space:nowrap}
+.brand-meta b{display:block;color:var(--cream);font-size:13px;font-weight:700}
+.top-actions{display:flex;align-items:center;gap:12px}
+.counter{font-variant-numeric:tabular-nums;font-size:12px;letter-spacing:.08em;color:var(--gold);font-weight:700}
+.stage{grid-area:stage;position:relative;overflow:hidden;background:
+  radial-gradient(ellipse at 90% 0%,rgba(253,189,91,.08),transparent 36%),
+  radial-gradient(ellipse at 0% 100%,rgba(251,140,132,.06),transparent 32%),
+  var(--bg)}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .4s ease,transform .4s ease;display:flex;flex-direction:column}
+.slide.is-on{opacity:1;pointer-events:auto;transform:none;z-index:1}
+.slide.light{background:var(--paper);color:var(--ink)}
+.slide-scroll{flex:1;overflow:auto;padding:28px 36px 18px}
+.slide-inner{max-width:1080px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:safe center}
+.kicker{margin:0 0 8px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--coral)}
+.slide.light .kicker{color:#b4533c}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,4.6vw,60px);line-height:1.02;letter-spacing:-.05em;font-weight:800}
+h2{font-size:clamp(26px,3vw,40px);line-height:1.08;letter-spacing:-.045em;font-weight:800;max-width:22ch}
+.lede{margin-top:14px;max-width:62ch;font-size:16px;line-height:1.65;color:#d5dcdd}
+.slide.light .lede,.slide.light .quiet{color:#4e5a5c}
+.quiet{color:var(--muted);font-size:13px;line-height:1.55}
+.row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:5px;padding:12px 16px;background:var(--gold);color:#172329;font-weight:800;font-size:14px;border:1px solid var(--gold)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(252,252,252,.35);font-weight:700}
+.slide.light .btn.ghost{color:var(--ink);border-color:rgba(23,35,41,.28)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.rail button:focus-visible,.pick:focus-visible,.faq-q:focus-visible,.choice:focus-visible,.dock button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.jumps{display:grid;gap:10px}
+.jump{text-align:left;background:rgba(252,252,252,.04);border:1px solid var(--line);border-radius:8px;padding:14px 14px 13px;transition:.2s ease}
+.jump:hover{border-color:var(--gold);background:rgba(253,189,91,.08)}
+.jump b{display:block;font-size:14px;margin-bottom:4px}
+.jump span{display:block;color:var(--muted);font-size:12.5px;line-height:1.45}
+.cover{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:14px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 5px rgba(251,140,132,.15)}
+.cover h1 em{font-style:normal;color:var(--coral)}
+.note{margin-top:16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8ea0a3}
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.pick{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;color:inherit;transition:.2s ease}
+.slide.light .pick{background:#fff;border-color:#e4dfd6}
+.pick:hover{border-color:rgba(253,189,91,.7)}
+.pick.is-on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.pick .num{font-weight:800;color:var(--coral);font-size:13px}
+.pick h3{font-size:16px;margin:8px 0 6px;letter-spacing:-.02em}
+.pick p{font-size:13px;line-height:1.5;color:#c5cecf}
+.slide.light .pick p{color:#5c6768}
+.detail{margin-top:12px;border-radius:8px;border:1px solid rgba(253,189,91,.35);background:#082833;padding:16px 18px}
+.slide.light .detail{background:#fff;border-color:#e2c48a}
+.detail-pane{display:none}
+.detail-pane.is-on{display:block}
+.detail b{color:var(--gold);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.slide.light .detail b{color:#8d5a16}
+.detail p{margin-top:6px;font-size:14.5px;line-height:1.55}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.layer{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;min-height:100%}
+.layer.start{border-color:rgba(253,189,91,.7);background:linear-gradient(180deg,#12343b,#092630)}
+.pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:3px;padding:4px 7px;background:var(--coral);color:#172329}
+.pill.gold{background:var(--gold)}
+.pill.quiet{background:transparent;border:1px solid var(--line);color:var(--muted)}
+.layer h3{font-size:20px;margin:12px 0 6px;letter-spacing:-.03em}
+.layer .fee{font-weight:800;color:var(--gold);font-size:18px;margin-bottom:8px}
+.layer p{font-size:13.5px;line-height:1.55;color:#d0d7d8}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.mock{background:#08232b;border:1px solid rgba(253,189,91,.35);border-radius:8px;padding:14px}
+.browser{background:#f6f3ec;color:#1c2424;border-radius:4px;padding:12px}
+.browser-bar{display:flex;gap:5px;padding-bottom:8px;border-bottom:1px solid #e4ddd0}
+.browser-bar i{width:7px;height:7px;border-radius:50%;background:#c9c0b2;display:block}
+.mock-top{display:flex;justify-content:space-between;font-size:10px;font-weight:800;margin:10px 0}
+.mock-hero{background:linear-gradient(120deg,#1b2c32,#3d4a3e);color:#fff;border-radius:4px;padding:16px}
+.mock-hero small{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:9px;font-weight:800}
+.mock-hero strong{display:block;font-size:20px;line-height:1.2;margin:8px 0;letter-spacing:-.03em}
+.mock-hero em{font-style:normal;display:inline-block;background:var(--gold);color:#172329;font-size:11px;font-weight:800;border-radius:3px;padding:5px 8px}
+.steps{margin-top:14px;display:grid;gap:8px}
+.step{display:grid;grid-template-columns:28px 1fr;gap:8px;font-size:13.5px;line-height:1.45}
+.step i{font-style:normal;font-weight:800;color:var(--coral)}
+.money{display:grid;gap:8px;margin-top:18px}
+.money li{list-style:none;display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.money{padding:0}
+.tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#172329;background:var(--gold);border-radius:3px;padding:4px 6px;display:inline-block}
+.tag.soft{background:transparent;color:var(--gold);border:1px solid rgba(253,189,91,.5)}
+.tag.coral{background:var(--coral)}
+.money strong{display:block;font-size:14px}
+.money span{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:2px}
+.money b{font-size:16px;color:var(--gold);white-space:nowrap}
+.fees{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.fee-card{text-align:left;background:#fff;color:var(--ink);border:1px solid #e4dfd6;border-radius:8px;padding:18px;transition:.2s}
+.fee-card.is-on{border-color:#c9922e;box-shadow:0 12px 30px rgba(80,50,10,.08)}
+.fee-card h3{font-size:22px;letter-spacing:-.03em;margin:8px 0}
+.fee-card .price{font-size:32px;font-weight:800;letter-spacing:-.04em;color:#8d5a16}
+.fee-card .price small{font-size:12px;font-weight:700;color:#6d6458;margin-left:4px}
+.fee-card ul{margin:12px 0 0;padding:0;list-style:none}
+.fee-card li{font-size:13px;padding:6px 0 6px 16px;border-top:1px solid #eee6da;position:relative;line-height:1.4}
+.fee-card li:before{content:"✓";position:absolute;left:0;color:#c45c4a;font-weight:800}
+.focus{margin-top:12px;background:#fff;border:1px solid #e2c48a;border-radius:8px;padding:14px 16px;display:grid;grid-template-columns:1.1fr 1.4fr .9fr;gap:16px}
+.focus b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8d5a16;margin-bottom:4px}
+.focus p{font-size:13.5px;line-height:1.45}
+.care{margin-top:12px;display:flex;justify-content:space-between;gap:16px;align-items:center;background:#fff;border:1px solid #e4dfd6;border-radius:8px;padding:12px 14px}
+.care b{font-size:20px;color:#8d5a16;white-space:nowrap}
+.why-grid{display:grid;grid-template-columns:.78fr 1.22fr;gap:22px;align-items:start}
+.why-list{display:grid;gap:8px}
+.why-list div{display:grid;grid-template-columns:1fr 1.2fr;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.why-list strong{font-size:14px}
+.why-list span{font-size:13px;color:#d5dcdd;line-height:1.45}
+.seo-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:22px}
+.big-price{font-size:44px;font-weight:800;letter-spacing:-.04em;color:#8d5a16;margin:8px 0}
+.big-price small{font-size:14px;font-weight:700;color:#5c6768}
+.points{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.point{background:#fff;border:1px solid #e4dfd6;border-radius:8px;padding:12px}
+.point b{display:block;font-size:13.5px;margin-bottom:4px}
+.point span{font-size:12.5px;color:#5c6768;line-height:1.45}
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.phase{text-align:left;background:#fff;border:1px solid #e4dfd6;border-radius:8px;padding:12px;color:inherit}
+.phase.is-on{border-color:#c9922e}
+.phase small{color:#8d5a16;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.phase b{display:block;margin:4px 0}
+.ads{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.ad{background:#fff;color:var(--ink);border-radius:8px;padding:18px;position:relative;overflow:hidden}
+.ad h3{font-size:22px;letter-spacing:-.03em;margin:8px 0}
+.ad .price{font-size:30px;font-weight:800;color:#8d5a16}
+.ad .price small{font-size:12px;color:#6d6458;font-weight:700}
+.ad p{font-size:13.5px;color:#4e5a5c;margin:8px 0}
+.ad ul{margin:0;padding-left:16px;font-size:13px;line-height:1.55}
+.callout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.callout div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--panel)}
+.callout b{display:block;color:var(--gold);font-size:13px;margin-bottom:4px}
+.callout span{font-size:13px;color:#d5dcdd;line-height:1.45}
+.plan{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:start}
+.choices{display:grid;gap:8px}
+.choice{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;color:inherit;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.choice.is-on{border-color:var(--gold);background:#0e333b}
+.choice b{display:block;font-size:14px}
+.choice span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.choice em{font-style:normal;font-weight:800;color:var(--gold);white-space:nowrap}
+.summary{background:linear-gradient(180deg,#12343b,#092630);border:1px solid rgba(253,189,91,.45);border-radius:8px;padding:18px}
+.totals{display:flex;gap:22px;margin:10px 0 12px}
+.totals div{font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.totals strong{display:block;font-size:32px;color:var(--gold);letter-spacing:-.04em;text-transform:none;margin-top:2px}
+.gets{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.gets li{font-size:13.5px;line-height:1.45;padding-left:16px;position:relative}
+.gets li:before{content:"✓";position:absolute;left:0;color:var(--coral);font-weight:800}
+.advice{margin-top:12px;font-size:13.5px;line-height:1.5;color:#f3e2c0}
+.path{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.path article{background:#fff;border:1px solid #e6e0d6;border-radius:8px;padding:14px}
+.path .n{font-size:12px;font-weight:800;color:#b4533c}
+.path h3{font-size:16px;margin:6px 0}
+.path p{font-size:13px;color:#4e5a5c;line-height:1.45}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.q{background:#fff;border:1px solid #e6e0d6;border-radius:8px;padding:14px}
+.q b{display:block;color:#8d5a16;font-size:13px;margin-bottom:6px}
+.q p{font-size:14px;line-height:1.45}
+.banner{display:flex;justify-content:space-between;gap:18px;align-items:center;background:linear-gradient(110deg,#12343b,#092630);color:#fff;border-radius:8px;padding:16px 18px;border:1px solid rgba(253,189,91,.45)}
+.banner h3{font-size:22px;letter-spacing:-.03em;margin:6px 0}
+.banner p{font-size:13.5px;color:#d5dcdd;line-height:1.5;max-width:70ch}
+.faq{margin-top:8px;max-width:760px}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{width:100%;background:none;border:0;color:#fff;text-align:left;padding:12px 0;display:flex;justify-content:space-between;gap:12px;font-weight:700;font-size:15px}
+.faq-q span:last-child{color:var(--gold);font-size:20px;line-height:1}
+.faq-a{display:none;color:#c9d2d3;font-size:14px;line-height:1.5;padding:0 28px 12px 0}
+.faq-item.open .faq-a{display:block}
+.close-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.contact{display:grid;gap:6px;margin-top:12px;font-size:14px}
+.contact a:hover{color:var(--gold)}
+.dock{grid-area:dock;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;border-top:1px solid var(--line);background:#00141c}
+.dock-nav{display:flex;gap:8px}
+.dock button,.dock a.btn{min-width:108px}
+.progress{flex:1;height:4px;background:rgba(252,252,252,.1);border-radius:99px;overflow:hidden;max-width:280px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--coral),var(--gold));width:0}
+.keys{font-size:11px;color:#8ea0a3;letter-spacing:.06em}
+@media(max-height:860px){
+  :root{--top:56px;--dock:60px}
+  .slide-scroll{padding:12px 28px 8px}
+  h1{font-size:42px}
+  h2{font-size:28px}
+  .lede{margin-top:8px;font-size:14.5px}
+  .pick{padding:11px 12px}
+  .pick h3{margin:6px 0 4px}
+  .pick-grid,.layers,.fees{margin-top:12px}
+  .detail{margin-top:8px;padding:12px 14px}
+  .money{margin-top:12px;gap:6px}
+  .money li{padding:7px 12px}
+  .fee-card{padding:12px 14px}
+  .fee-card h3{font-size:18px;margin:4px 0}
+  .fee-card .price{font-size:26px}
+  .fee-card li{padding:3px 0 3px 16px;font-size:12.5px}
+  .focus{margin-top:8px;padding:10px 12px}
+  .care{margin-top:8px;padding:8px 12px}
+  .choice{padding:8px 12px}
+  .summary{padding:12px 14px}
+  .totals strong{font-size:26px}
+  .layer{padding:14px}
+  .path{margin-top:12px}
+  .path article{padding:10px 12px}
+  .big-price{font-size:34px;margin:4px 0}
+  .point{padding:8px 10px}
+  .ad{padding:14px}
+  .ad h3{font-size:18px}
+  .phases{margin-top:8px}
+}
+@media(max-width:980px){
+  .deck{grid-template-columns:1fr;grid-template-areas:"top" "stage" "dock"}
+  .rail{display:none}
+  .brand-meta{display:none}
+  .slide-scroll{padding:20px 16px 12px}
+  .cover,.split,.why-grid,.seo-layout,.plan,.close-grid,.focus{grid-template-columns:1fr}
+  .pick-grid,.layers,.fees,.ads,.phases,.path,.qs,.callout{grid-template-columns:1fr}
+  .points{grid-template-columns:1fr 1fr}
+  h2{max-width:none}
+}
+@media(max-width:640px){
+  .points,.money li{grid-template-columns:1fr}
+  .money b{justify-self:start}
+  .care,.banner,.totals{flex-direction:column;align-items:flex-start}
+  .top{padding:0 12px}
+  .brand img{width:120px}
+  .keys{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important}
+}
+@media print{
+  .rail,.dock,.top{display:none!important}
+  .deck,.stage{display:block;height:auto;overflow:visible}
+  .slide{position:relative;opacity:1;transform:none;pointer-events:auto;min-height:auto;page-break-after:always;display:block}
+  .slide-scroll{overflow:visible;padding:24px}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+  <aside class="rail" aria-label="Slides">
+    <div class="rail-label">Walk-through</div>
+    <button type="button" data-go="welcome"><span>01</span>Welcome</button>
+    <button type="button" data-go="think"><span>02</span>What we think</button>
+    <button type="button" data-go="get"><span>03</span>What you get</button>
+    <button type="button" data-go="solution"><span>04</span>The solution</button>
+    <button type="button" data-go="works"><span>05</span>How it works</button>
+    <button type="button" data-go="money"><span>06</span>The fees, plainly</button>
+    <button type="button" data-go="fees"><span>07</span>Website options</button>
+    <button type="button" data-go="why"><span>08</span>Why $800</button>
+    <button type="button" data-go="seo"><span>09</span>Search, monthly</button>
+    <button type="button" data-go="ads"><span>10</span>Ads, two numbers</button>
+    <button type="button" data-go="plan"><span>11</span>Shape a plan</button>
+    <button type="button" data-go="start"><span>12</span>How we start</button>
+    <button type="button" data-go="talk"><span>13</span>Next conversation</button>
+  </aside>
+
+  <header class="top">
+    <div class="brand">
+      <a href="https://www.creativetugs.com/" aria-label="Creative Tugs home">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAABXCAMAAADoKaqzAAAACXBIWXMAAAsSAAALEgHS3X78AAAAqFBMVEVHcEz6kW71Z2f////8pW/6lWz8oHP////////////0Z2f9t2D////////7lXD////8pW/////0Z2f9u139ul7////////9rWn////9tmH9rGr8pHD////7i4T0Z2f7iYb5fHj0Z2f3c3D9p237jIP9vVz8joL////////7iYb9t2H8mnn4dnb////0Z2f8nnX8l3r7jYL8o3H9wFn9s2P8rGn8p237hYkmxW31AAAALXRSTlMAMECaQBCAQIDAwX8gECBgveB9/NdQ0PDwn2DYMNbq8GCZUJeYvrmwcIBQcMrrFNAcAAALYklEQVR42u2cCXOyvBaAQwEBZRURt7rvHUtV0P//z+7JAiQsLX733plvSs+80xfConk4a0JEqCCSohabbEVR7GIjUiTUIlHd6BYWemyHcRyHBTLS4H4fqO0B8xFF0W3ayaQHMo7jXRiPe4IAl/u91x4wbuRObiAPIgmVOEY7UJrYB7n7dya93X3XHjCdKApvoUtlmoHpDeKQkhnsqBA24xb5mCnY0oRudsJHEo7PKvExsaSexyGQGVPHcsZg7DZ530mHdleZPh5TikgCn3ImW5MdoKGbdm/SIt+by+bxCCcV7eeB3yYLKnO5PabVCqGO/VbF6SKX24bv/Aef2owhg2kvF1fIbmIhMI/vLbUmBXI8Xl/UMIkV/gQI1uc2gplGon/pQSojGI86uPstdDOTKJLEWslNBrEQoiS/TeVArjAbYX+c2ElvIPrbXgv9rxJFgpnYyRglPSUWVET175PWhaSCwrihCmDQLlTFyLRrG5gv0cMoSQdhMAWVse93tW2W9CV6HKwpAAaNY6FmHLQtYne+9kKIeoAvkRKwLjsei7bUrrik7L+EYmA6xWMRSQLm1YslvmS6D5QWcdl+gUw5V/LYYDczxbak8LnMoGUDVe7X1P2K+AZMaZrgAfJxzKmSf98N2hSY9l8dJICZPLCPlUjFxCuI7yOlXWBAY4SwFKZZzSQ5C2DapTFFH4OH8pgBuUIRMPDb5WOQAqKK8bqD25Rz4go1AW5DLRaXm2AKX811Z9rsX969t7fSTEezqQ8pm5bs9UjMbg5F9i5YPNlkLY5BRNcDS2ggwhGUtXQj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" alt="Creative Tugs">
+      </a>
+      <div class="brand-meta"><b id="slide-name">Welcome</b>Prepared for Realty Services</div>
+    </div>
+    <div class="top-actions">
+      <div class="counter" id="counter" aria-live="polite">01 / 13</div>
+      <a class="btn" href="https://calendly.com/creativetugs/30min" target="_blank" rel="noopener">Book a 30-min call</a>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <section class="slide is-on" id="welcome" data-title="Welcome" data-short="Welcome">
+      <div class="slide-scroll"><div class="slide-inner">
+        <div class="cover">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Creative Tugs · November 2026</div>
+            <h1>A clearer digital presence for <em>Realty Services.</em></h1>
+            <p class="lede">This is a short walk-through, made for you. It covers what we think is getting in the way, what you would actually receive, how the work runs, and why each fee is the size it is.</p>
+            <div class="row-actions">
+              <button class="btn" type="button" data-jump="think">Start with what we think</button>
+              <button class="btn ghost" type="button" data-jump="plan">Skip to the plan</button>
+            </div>
+            <p class="note">Website · Search · Paid media · One decision at a time</p>
+          </div>
+          <div class="jumps">
+            <button class="jump" type="button" data-jump="think"><b>What we think</b><span>Several services are sharing one front door. Visitors have to guess where they fit.</span></button>
+            <button class="jump" type="button" data-jump="get"><b>What you get</b><span>A path for each kind of customer, and an enquiry you can act on.</span></button>
+            <button class="jump" type="button" data-jump="solution"><b>The solution</b><span>A website first. Search and ads only when that website is ready.</span></button>
+            <button class="jump" type="button" data-jump="money"><b>Why the fees</b><span>Every number is a separate job. You can start with one.</span></button>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="think" data-title="What we think" data-short="What we think">
+      <div class="slide-scroll"><div class="slide-inner pick-block">
+        <p class="kicker">02 · What we think</p>
+        <h2>The business is bigger than the website currently explains.</h2>
+        <p class="lede">Realty Services helps landlords, owners, buyers, sellers, and people who need a move, a haul, a cleanout, or bookkeeping. Those are related offers. They are not the same decision. Select a point to see what it means for you.</p>
+        <div class="pick-grid" data-pick>
+          <button class="pick is-on" type="button" data-panel="t1" aria-pressed="true"><div class="num">01</div><h3>Several offers, one front door</h3><p>Management, rentals, buying and selling, moving, hauling, cleanouts, and bookkeeping share one site.</p></button>
+          <button class="pick" type="button" data-panel="t2" aria-pressed="false"><div class="num">02</div><h3>Different questions, one path</h3><p>A landlord, a buyer, and a person with a cleanout are not asking the same thing.</p></button>
+          <button class="pick" type="button" data-panel="t3" aria-pressed="false"><div class="num">03</div><h3>Local demand needs a match</h3><p>People search by the job they need and by the place they are in.</p></button>
+        </div>
+        <div class="detail">
+          <div class="detail-pane is-on" id="t1"><b>What this means for you</b><p>A visitor has to work out which offer is theirs. Many will leave, or send a message that is hard to place. The useful fix is a homepage that points, and a page for each core service.</p></div>
+          <div class="detail-pane" id="t2"><b>What this means for you</b><p>The right next step changes with the person. A landlord may want to talk about a property. Someone who needs a cleanout wants a job booked. One generic contact path blurs that. Separate paths produce enquiries you can answer faster.</p></div>
+          <div class="detail-pane" id="t3"><b>What this means for you</b><p>A page that names the service and the area gives the customer a clear match, and it gives Google something specific to understand. That same clarity is what makes later search work and ads worth paying for. The click needs a useful place to land.</p></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide light" id="get" data-title="What you get" data-short="What you get">
+      <div class="slide-scroll"><div class="slide-inner">
+        <p class="kicker">03 · What you get</p>
+        <h2>You are buying clearer enquiries.</h2>
+        <p class="lede">Every line in this proposal is here because it serves one of these four outcomes. If it does not help a person choose you, or help you see what is working, it is not in the fee.</p>
+        <div class="path">
+          <article><div class="n">01</div><h3>They recognise themselves</h3><p>The page names their job: landlord support, a sale, a move, a cleanout.</p></article>
+          <article><div class="n">02</div><h3>They understand the offer</h3><p>What you take on, where you work, and a short proof point sit on that page.</p></article>
+          <article><div class="n">03</div><h3>They take a next step</h3><p>A call or a form matched to that service, so the message arrives already sorted.</p></article>
+          <article><div class="n">04</div><h3>Marketing has a home</h3><p>Search and ads send people to a page that can finish the job the ad started.</p></article>
+        </div>
+        <p class="quiet" style="margin-top:14px">You can review our <a href="https://www.creativetugs.com/small-business-websites/" target="_blank" rel="noopener" style="color:#8d5a16;text-decoration:underline">general small-business website packages</a>. The options in this deck are tailored to the site and the services Realty Services already offers.</p>
+      </div></div>
+    </section>
+
+    <section class="slide" id="solution" data-title="The solution" data-short="The solution">
+      <div class="slide-scroll"><div class="slide-inner">
+        <p class="kicker">04 · The solution</p>
+        <h2>Three layers. You only need the first one to begin.</h2>
+        <p class="lede">The website is the product people meet. Search and ads are ways of bringing people to it. They work better after the pages can explain the right service.</p>
+        <div class="layers">
+          <article class="layer start">
+            <span class="pill gold">Start here</span>
+            <h3>Website</h3>
+            <div class="fee">$500 or $800 once</div>
+            <p>We rebuild or refresh the site so each core service has a clear path and a way to enquire. This is the foundation. Ads and search both send people here.</p>
+          </article>
+          <article class="layer">
+            <span class="pill quiet">Add when ready</span>
+            <h3>Search</h3>
+            <div class="fee">$350 / month starting</div>
+            <p>Ongoing work so the new pages can show up when someone nearby searches for a service you want to grow. It compounds. It is gradual. It is optional.</p>
+          </article>
+          <article class="layer">
+            <span class="pill quiet">Add when ready</span>
+            <h3>Ads</h3>
+            <div class="fee">$150 or $200 / month</div>
+            <p>We manage campaigns that put a chosen service in front of people now. The money that buys the clicks is a separate budget you pay to Google or Meta.</p>
+          </article>
+        </div>
+        <p class="quiet" style="margin-top:14px">Recommended order: launch the website, then choose search, one ad channel, or both. You do not have to turn everything on in the same month.</p>
+      </div></div>
+    </section>
+
+    <section class="slide" id="works" data-title="How it works" data-short="How it works">
+      <div class="slide-scroll"><div class="slide-inner pick-block">
+        <p class="kicker">05 · How it works</p>
+        <h2>Pick a customer. See the path we would build for them.</h2>
+        <p class="lede">This is the working idea behind the website fee. Each type of customer gets a page that matches the question they arrived with.</p>
+        <div class="pick-grid" data-pick>
+          <button class="pick is-on" type="button" data-panel="w1" aria-pressed="true"><div class="num">Landlord</div><h3>Property owner</h3><p>Marketing a rental, placing a tenant, or ongoing care.</p></button>
+          <button class="pick" type="button" data-panel="w2" aria-pressed="false"><div class="num">Buyer / seller</div><h3>A property decision</h3><p>Buying, selling, or exploring a lending conversation.</p></button>
+          <button class="pick" type="button" data-panel="w3" aria-pressed="false"><div class="num">A job to book</div><h3>Move or cleanout</h3><p>Moving help, hauling, or a cleanout with a clear ask.</p></button>
+        </div>
+        <div class="split" style="margin-top:14px;align-items:stretch">
+          <div class="detail" style="margin-top:0">
+            <div class="detail-pane is-on" id="w1">
+              <b>Their path</b>
+              <div class="steps">
+                <div class="step"><i>1</i><span>They arrive wanting to know if you can look after a property or fill a rental.</span></div>
+                <div class="step"><i>2</i><span>They land on a landlord and property-management page, not a mixed homepage.</span></div>
+                <div class="step"><i>3</i><span>They see what you take on, where you work, a proof point, and a way to talk.</span></div>
+                <div class="step"><i>4</i><span>You receive an enquiry that already says “landlord,” so the reply is straightforward.</span></div>
+              </div>
+            </div>
+            <div class="detail-pane" id="w2">
+              <b>Their path</b>
+              <div class="steps">
+                <div class="step"><i>1</i><span>They arrive comparing ways to buy, sell, or talk about financing.</span></div>
+                <div class="step"><i>2</i><span>They land on a buying, selling, and lending page with one clear first step.</span></div>
+                <div class="step"><i>3</i><span>They see how you help and what happens after they reach out.</span></div>
+                <div class="step"><i>4</i><span>You receive a lead who already knows this is the sales side of the business.</span></div>
+              </div>
+            </div>
+            <div class="detail-pane" id="w3">
+              <b>Their path</b>
+              <div class="steps">
+                <div class="step"><i>1</i><span>They arrive with a job: a move, a haul, or a cleanout. They want a yes and a next step.</span></div>
+                <div class="step"><i>2</i><span>They land on a page for that work, separate from property sales.</span></div>
+                <div class="step"><i>3</i><span>They see what the job includes, the area you cover, and a request form.</span></div>
+                <div class="step"><i>4</i><span>You receive a job enquiry, kept apart from a real-estate message.</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="mock" aria-hidden="true">
+            <div class="browser">
+              <div class="browser-bar"><i></i><i></i><i></i></div>
+              <div class="mock-top"><span>REALTY SERVICES</span><span id="mock-menu">LANDLORD</span></div>
+              <div class="mock-hero">
+                <small id="mock-kicker">Property care</small>
+                <strong id="mock-title">A clear page for owners who want a partner.</strong>
+                <em id="mock-cta">Tell us about the property</em>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="quiet" style="margin-top:10px">Bookkeeping can sit on its own quieter page, so it is easy to find without taking over the homepage.</p>
+      </div></div>
+    </section>
+
+    <section class="slide" id="money" data-title="The fees, plainly" data-short="The fees">
+      <div class="slide-scroll"><div class="slide-inner">
+        <p class="kicker">06 · Why the numbers look like this</p>
+        <h2>Each fee is a separate job. You choose the jobs.</h2>
+        <p class="lede">Each line stands on its own. The website is a one-time project. Care, search, and ads are monthly, and each one can wait.</p>
+        <ul class="money">
+          <li><span class="tag coral">Once</span><div><strong>Website revamp</strong><span>Rebuild the structure so each core service has a path. This is the option we recommend first.</span></div><b>$800</b></li>
+          <li><span class="tag">Once</span><div><strong>Website refresh</strong><span>Keep most of the current site. Improve the first impression, the paths, the phone layout, and the enquiry.</span></div><b>$500</b></li>
+          <li><span class="tag soft">Month</span><div><strong>Website care</strong><span>Plugin and core updates, security checks, and speed. Optional, after the build.</span></div><b>$100</b></li>
+          <li><span class="tag soft">Month</span><div><strong>Search work</strong><span>Continued effort so the pages can be found. Starting price. Scope depends on services, towns, and competition.</span></div><b>$350</b></li>
+          <li><span class="tag soft">Month</span><div><strong>Meta ads management</strong><span>We plan, build, and adjust Facebook and Instagram campaigns. Optional.</span></div><b>$150</b></li>
+          <li><span class="tag soft">Month</span><div><strong>Google Ads management</strong><span>We plan, build, and adjust search campaigns. Optional.</span></div><b>$200</b></li>
+          <li><span class="tag soft">Yours</span><div><strong>Advertising budget</strong><span>Paid to Meta or Google for the clicks and views. This is not inside the $150 or the $200. You set the amount before launch.</span></div><b>You set</b></li>
+        </ul>
+      </div></div>
+    </section>
+
+    <section class="slide light" id="fees" data-title="Website options" data-short="Website options">
+      <div class="slide-scroll"><div class="slide-inner">
+        <p class="kicker">07 · The website fee</p>
+        <h2>Two ways to improve the site. Select one to see why that price.</h2>
+        <div class="fees">
+          <button class="fee-card" type="button" data-fee="refresh" aria-pressed="false">
+            <span class="pill quiet" style="color:#5c564c;border-color:#ddd">Focused improvement</span>
+            <h3>Website Refresh &amp; Fix</h3>
+            <div class="price">$500 <small>one-time</small></div>
+            <ul>
+              <li>Refresh the homepage and the first impression</li>
+              <li>Clearer navigation and service presentation</li>
+              <li>Layout and mobile fixes</li>
+              <li>Stronger calls to action and enquiry flow</li>
+              <li>Improved key service pages</li>
+              <li>First technical and on-page SEO setup</li>
+              <li>Site speed work</li>
+            </ul>
+          </button>
+          <button class="fee-card is-on" type="button" data-fee="revamp" aria-pressed="true">
+            <span class="pill coral">Recommended</span>
+            <h3>Full Custom Revamp</h3>
+            <div class="price">$800 <small>one-time</small></div>
+            <ul>
+              <li>Complete modern redesign</li>
+              <li>Key pages and service categories rebuilt</li>
+              <li>Up to 10 key pages</li>
+              <li>A section for each core service</li>
+              <li>Calls to action and lead forms</li>
+              <li>A place for testimonials and stories</li>
+              <li>Service-area structure, SEO setup, and speed</li>
+            </ul>
+          </button>
+        </div>
+        <div class="focus" id="fee-focus" aria-live="polite">
+          <div><b>The fee</b><p id="fee-price">$800, paid once, for the build described here.</p></div>
+          <div><b>What it pays for</b><p id="fee-pays">A new structure. The extra $300 above the refresh is the rebuild: pages and paths that match the range of services.</p></div>
+          <div><b>What you walk away with</b><p id="fee-away">A site where a landlord, a buyer, and a cleanout request each have a place to land and a way to enquire.</p></div>
+        </div>
+        <div class="care">
+          <div><strong>Optional care after launch · $100 / month</strong><p class="quiet">Plugin and core updates, security checks, and ongoing speed. Kept separate so the project can finish without a monthly commitment.</p></div>
+          <b>$100</b>
+        </div>
+        <p class="quiet" style="margin-top:10px">Both website options include the first technical SEO setup, on-page work, and speed. Page count and any extra function are confirmed before work begins.</p>
+      </div></div>
+    </section>
+
+    <section class="slide" id="why" data-title="Why $800" data-short="Why $800">
+      <div class="slide-scroll"><div class="slide-inner">
+        <div class="why-grid">
+          <div>
+            <p class="kicker">08 · Why we recommend $800</p>
+            <h2>The range of services is the reason for the higher fee.</h2>
+            <p class="lede">$500 makes the current site clearer and easier to use. $800 rebuilds it so the business can be understood service by service. For Realty Services, that rebuild is the part worth paying for.</p>
+            <p class="quiet" style="margin-top:12px">The refresh is the right fee when the current structure already matches how you sell, and you want it cleaner, faster, and easier on a phone. Final page scope is confirmed before we start. Rankings are not part of either website fee.</p>
+            <div class="row-actions">
+              <button class="btn" type="button" data-jump="plan">Put this into a plan</button>
+            </div>
+          </div>
+          <div class="why-list">
+            <div><strong>Up to 10 pages, redesigned</strong><span>Each priority service can have a proper home instead of a paragraph on a shared page.</span></div>
+            <div><strong>Categories rebuilt</strong><span>Landlord care, a sale, a move, and a cleanout stop sharing one journey.</span></div>
+            <div><strong>Forms and calls to action</strong><span>A visit can become a message you can answer, labeled by the service.</span></div>
+            <div><strong>Testimonials</strong><span>Proof sits beside the offer, before the first phone call.</span></div>
+            <div><strong>Service areas</strong><span>The places you work are written into the site, for customers and for search.</span></div>
+            <div><strong>SEO setup and speed</strong><span>The site is ready for monthly search work and for ads to land on.</span></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide light" id="seo" data-title="Search each month" data-short="Search">
+      <div class="slide-scroll"><div class="slide-inner pick-block">
+        <div class="seo-layout">
+          <div>
+            <p class="kicker">09 · Search, explained</p>
+            <h2>A monthly fee for work that compounds.</h2>
+            <div class="big-price">$350 <small>/ month starting</small></div>
+            <p class="quiet">The website fee sets the foundation. This fee is the continued work: research, page improvements, the Google Business Profile, local content, technical checks, and a report. The month is a starting price because the real scope depends on which services you want, which towns, the competition, and the condition of the site. We agree that before a month begins.</p>
+          </div>
+          <div class="points">
+            <div class="point"><b>Local keyword research</b><span>So we aim at phrases your customers actually type.</span></div>
+            <div class="point"><b>Service-page work</b><span>So those pages answer the search, in headings and copy.</span></div>
+            <div class="point"><b>Google Business Profile</b><span>So the map listing is as clear as the website.</span></div>
+            <div class="point"><b>Local relevance</b><span>So the areas you serve are named on purpose.</span></div>
+            <div class="point"><b>Technical checks</b><span>So quiet site issues do not undo the work.</span></div>
+            <div class="point"><b>A progress review</b><span>So you see what moved, and what we do next.</span></div>
+          </div>
+        </div>
+        <div class="phases" data-pick>
+          <button class="phase is-on" type="button" data-panel="s1" aria-pressed="true"><small>The foundation</small><b>Set up</b><span class="quiet">Review the site, choose target searches, prioritise pages, fix essential issues.</span></button>
+          <button class="phase" type="button" data-panel="s2" aria-pressed="false"><small>Ongoing work</small><b>Improve</b><span class="quiet">Strengthen pages, local signals, and useful content for the services you picked.</span></button>
+          <button class="phase" type="button" data-panel="s3" aria-pressed="false"><small>Then</small><b>Grow</b><span class="quiet">Watch visibility and site activity, and move the effort toward what is working.</span></button>
+        </div>
+        <div class="detail">
+          <div class="detail-pane is-on" id="s1"><b>How a month starts</b><p>The first stretch is setup. We learn which services you want more of, which places matter, and what the site already does well. You get a clear order of work, not a promise of a ranking.</p></div>
+          <div class="detail-pane" id="s2"><b>What the ongoing month is</b><p>After setup, the fee pays for steady improvements on the pages and the local profile. This is labor each month. It is the reason search is a monthly line and not a line inside the website project.</p></div>
+          <div class="detail-pane" id="s3"><b>What “results” means here</b><p>Stronger visibility commonly takes several months. It depends on competition, the condition of the site, and staying with the work. We report what changed. We do not guarantee a position or a number of leads.</p></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="ads" data-title="Ads, two numbers" data-short="Ads">
+      <div class="slide-scroll"><div class="slide-inner">
+        <p class="kicker">10 · Paid advertising</p>
+        <h2>Two fees to keep apart: our work, and the ad budget.</h2>
+        <p class="lede">Management is what you pay Creative Tugs to plan, launch, watch, and adjust. The budget is what you pay Meta or Google so the ads actually run. Mixing those numbers is how a proposal starts to feel unclear. They stay separate here.</p>
+        <div class="callout">
+          <div><b>Paid to Creative Tugs</b><span>$150 / month for Meta, or $200 / month for Google. This buys the management. Campaign scope and creative are agreed before launch.</span></div>
+          <div><b>Paid to the platform</b><span>The advertising budget, set by you, billed by Meta or Google. It is not included in $150 or $200. You can choose the size.</span></div>
+        </div>
+        <div class="ads">
+          <article class="ad">
+            <div class="quiet" style="letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:800;color:#a36528">Facebook &amp; Instagram</div>
+            <h3>Meta Ads Management</h3>
+            <div class="price">$150 <small>/ month</small></div>
+            <p>For putting a chosen local service in front of people who fit the audience, before they have typed a search.</p>
+            <ul>
+              <li>Campaign planning around priority services</li>
+              <li>Audience and location targeting</li>
+              <li>Ad setup and creative coordination</li>
+              <li>Monitoring and adjustment</li>
+            </ul>
+          </article>
+          <article class="ad">
+            <div class="quiet" style="letter-spacing:.12em;text-transform:uppercase;font-size:11px;font-weight:800;color:#a36528">Google Search</div>
+            <h3>Google Ads Management</h3>
+            <div class="price">$200 <small>/ month</small></div>
+            <p>For people already searching for property management, rental support, moving help, and the other services you choose.</p>
+            <ul>
+              <li>Campaign and keyword planning</li>
+              <li>Location and search targeting</li>
+              <li>Ad setup and conversion-tracking guidance</li>
+              <li>Monitoring and adjustment</li>
+            </ul>
+          </article>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="plan" data-title="Shape a plan" data-short="Your plan">
+      <div class="slide-scroll"><div class="slide-inner">
+        <p class="kicker">11 · Shape a plan</p>
+        <h2>Turn the fees on and off. The total is the shape of the work.</h2>
+        <p class="lede">Use this to see the shape of the work before anything is agreed. The revamp starts selected because it is the option we recommend. Add a monthly line only if you want that job.</p>
+        <div class="plan">
+          <div class="choices" id="choices">
+            <button class="choice" type="button" data-plan="refresh" aria-pressed="false"><div><b>Website refresh</b><span>Improve the current site</span></div><em>$500 once</em></button>
+            <button class="choice is-on" type="button" data-plan="revamp" aria-pressed="true"><div><b>Website revamp</b><span>Rebuild the structure. Recommended.</span></div><em>$800 once</em></button>
+            <button class="choice" type="button" data-plan="care" aria-pressed="false"><div><b>Website care</b><span>Updates, security, speed</span></div><em>$100 / mo</em></button>
+            <button class="choice" type="button" data-plan="seo" aria-pressed="false"><div><b>Search</b><span>Starting monthly scope</span></div><em>$350 / mo</em></button>
+            <button class="choice" type="button" data-plan="meta" aria-pressed="false"><div><b>Meta management</b><span>Ad budget is extra</span></div><em>$150 / mo</em></button>
+            <button class="choice" type="button" data-plan="google" aria-pressed="false"><div><b>Google management</b><span>Ad budget is extra</span></div><em>$200 / mo</em></button>
+          </div>
+          <div class="summary" aria-live="polite">
+            <span class="pill gold">What this selection means</span>
+            <div class="totals">
+              <div>One-time<strong id="once">$800</strong></div>
+              <div>Each month<strong id="month">$0</strong></div>
+            </div>
+            <ul class="gets" id="gets"></ul>
+            <p class="advice" id="advice"></p>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide light" id="start" data-title="How we start" data-short="How we start">
+      <div class="slide-scroll"><div class="slide-inner">
+        <p class="kicker">12 · How we would start</p>
+        <div class="banner">
+          <div>
+            <span class="pill gold">Our recommendation</span>
+            <h3>Begin with the Full Custom Revamp.</h3>
+            <p>Several service lines need a site that can sort them. After it is live, we choose search, one paid channel, or both. The website can also stand on its own.</p>
+          </div>
+          <a class="btn" href="https://calendly.com/creativetugs/30min" target="_blank" rel="noopener">Book the call</a>
+        </div>
+        <div class="path">
+          <article><div class="n">01</div><h3>A 30-minute call</h3><p>Which services pay you now, and which ones you want more of.</p></article>
+          <article><div class="n">02</div><h3>Scope, in writing</h3><p>Pages, places, and any extra function confirmed before work starts.</p></article>
+          <article><div class="n">03</div><h3>Design and build</h3><p>The option you chose: the $500 refresh or the $800 revamp.</p></article>
+          <article><div class="n">04</div><h3>Then the pace</h3><p>Care, search, and ads can start together, or one at a time.</p></article>
+        </div>
+        <div class="qs">
+          <div class="q"><b>We will ask this</b><p>Which services currently bring in the most business, and which would you like to grow?</p></div>
+          <div class="q"><b>And this</b><p>Are landlords and property owners the main focus, or do you also want more enquiries for buying, selling, moving, and cleanouts?</p></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="slide" id="talk" data-title="Next conversation" data-short="Next conversation">
+      <div class="slide-scroll"><div class="slide-inner">
+        <div class="close-grid">
+          <div>
+            <p class="kicker">13 · Good to know</p>
+            <h2>Before the call, the short answers.</h2>
+            <div class="faq">
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span>Are the website prices one-time?</span><span>+</span></button>
+                <div class="faq-a">Yes. $500 and $800 are one-time project fees for the scopes in this deck. Optional care is $100 a month, and it is separate.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span>Is the advertising budget included?</span><span>+</span></button>
+                <div class="faq-a">No. $150 and $200 are management fees. Ad spend is paid to Meta or Google, and the amount is agreed before launch.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span>Does the website fee include rankings?</span><span>+</span></button>
+                <div class="faq-a">It includes the first SEO setup. Rankings depend on competition and on continued work. Search is a monthly practice, and a specific position or lead count is not guaranteed.</div>
+              </div>
+              <div class="faq-item">
+                <button class="faq-q" type="button" aria-expanded="false"><span>Can we start with one service or one channel?</span><span>+</span></button>
+                <div class="faq-a">Yes. We prioritise the services and places that matter most, then phase the monthly work to match the goal and the budget.</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAABXCAMAAADoKaqzAAAACXBIWXMAAAsSAAALEgHS3X78AAAAqFBMVEVHcEz6kW71Z2f////8pW/6lWz8oHP////////////0Z2f9t2D////////7lXD////8pW/////0Z2f9u139ul7////////9rWn////9tmH9rGr8pHD////7i4T0Z2f7iYb5fHj0Z2f3c3D9p237jIP9vVz8joL////////7iYb9t2H8mnn4dnb////0Z2f8nnX8l3r7jYL8o3H9wFn9s2P8rGn8p237hYkmxW31AAAALXRSTlMAMECaQBCAQIDAwX8gECBgveB9/NdQ0PDwn2DYMNbq8GCZUJeYvrmwcIBQcMrrFNAcAAALYklEQVR42u2cCXOyvBaAQwEBZRURt7rvHUtV0P//z+7JAiQsLX733plvSs+80xfConk4a0JEqCCSohabbEVR7GIjUiTUIlHd6BYWemyHcRyHBTLS4H4fqO0B8xFF0W3ayaQHMo7jXRiPe4IAl/u91x4wbuRObiAPIgmVOEY7UJrYB7n7dya93X3XHjCdKApvoUtlmoHpDeKQkhnsqBA24xb5mCnY0oRudsJHEo7PKvExsaSexyGQGVPHcsZg7DZ530mHdleZPh5TikgCn3ImW5MdoKGbdm/SIt+by+bxCCcV7eeB3yYLKnO5PabVCqGO/VbF6SKX24bv/Aef2owhg2kvF1fIbmIhMI/vLbUmBXI8Xl/UMIkV/gQI1uc2gplGon/pQSojGI86uPstdDOTKJLEWslNBrEQoiS/TeVArjAbYX+c2ElvIPrbXgv9rxJFgpnYyRglPSUWVET175PWhaSCwrihCmDQLlTFyLRrG5gv0cMoSQdhMAWVse93tW2W9CV6HKwpAAaNY6FmHLQtYne+9kKIeoAvkRKwLjsei7bUrrik7L+EYmA6xWMRSQLm1YslvmS6D5QWcdl+gUw5V/LYYDczxbak8LnMoGUDVe7X1P2K+AZMaZrgAfJxzKmSf98N2hSY9l8dJICZPLCPlUjFxCuI7yOlXWBAY4SwFKZZzSQ5C2DapTFFH4OH8pgBuUIRMPDb5WOQAqKK8bqD25Rz4go1AW5DLRaXm2AKX811Z9rsX969t7fSTEezqQ8pm5bs9UjMbg5F9i5YPNlkLY5BRNcDS2ggwhGUtXQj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" alt="Creative Tugs" style="width:180px;height:52px;object-fit:contain;object-position:left">
+            <h2 style="margin-top:16px;font-size:32px">Your inspiration. <span style="color:var(--gold)">Our creation.</span></h2>
+            <p class="lede">I would be glad to walk Realty Services through this on a call and shape the first step around the services you want to grow.</p>
+            <div class="row-actions"><a class="btn" href="https://calendly.com/creativetugs/30min" target="_blank" rel="noopener">Book a 30-minute meeting</a></div>
+            <div class="contact">
+              <a href="tel:+18603563525">(860) 356-3525</a>
+              <a href="tel:+923325507251">+92 332 5507251</a>
+              <a href="mailto:Umara@creativetugs.com">Umara@creativetugs.com</a>
+              <a href="https://www.creativetugs.com/" target="_blank" rel="noopener">www.creativetugs.com</a>
+              <span class="quiet">219 73 Fairfield St., Manchester, CT 06040</span>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="dock">
+    <div class="dock-nav">
+      <button class="btn ghost" type="button" id="prev">Back</button>
+      <button class="btn" type="button" id="next">Next</button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <div class="keys">Arrow keys move the slides</div>
+  </footer>
+</div>
+<noscript>
+  <style>
+    .deck{display:block;height:auto;overflow:visible}
+    .stage{position:static;height:auto;overflow:visible}
+    .slide{position:relative;opacity:1;pointer-events:auto;transform:none;display:block;min-height:80vh}
+    .rail{display:none}
+  </style>
+</noscript>
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+  var rail = Array.prototype.slice.call(document.querySelectorAll(".rail button"));
+  var index = 0;
+  var names = {
+    welcome: "Welcome",
+    think: "What we think",
+    get: "What you get",
+    solution: "The solution",
+    works: "How it works",
+    money: "The fees, plainly",
+    fees: "Website options",
+    why: "Why $800",
+    seo: "Search each month",
+    ads: "Ads, two numbers",
+    plan: "Shape a plan",
+    start: "How we start",
+    talk: "Next conversation"
+  };
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function go(n) {
+    index = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (slide, i) {
+      var on = i === index;
+      slide.classList.toggle("is-on", on);
+      slide.toggleAttribute("inert", !on);
+    });
+    rail.forEach(function (button, i) {
+      button.classList.toggle("is-on", i === index);
+    });
+    var current = slides[index];
+    document.getElementById("counter").textContent = pad(index + 1) + " / " + pad(slides.length);
+    document.getElementById("slide-name").textContent = current.dataset.title;
+    document.getElementById("bar").style.width = ((index + 1) / slides.length * 100) + "%";
+    var prev = document.getElementById("prev");
+    var next = document.getElementById("next");
+    prev.disabled = index === 0;
+    prev.style.opacity = index === 0 ? "0.4" : "1";
+    if (index === slides.length - 1) {
+      next.textContent = "Book a call";
+    } else {
+      next.textContent = "Next · " + slides[index + 1].dataset.short;
+    }
+    var scroller = current.querySelector(".slide-scroll");
+    if (scroller) scroller.scrollTop = 0;
+    if (location.hash !== "#" + current.id) {
+      history.replaceState(null, "", "#" + current.id);
+    }
+  }
+
+  document.getElementById("prev").addEventListener("click", function () { go(index - 1); });
+  document.getElementById("next").addEventListener("click", function () {
+    if (index === slides.length - 1) {
+      window.open("https://calendly.com/creativetugs/30min", "_blank", "noopener");
+      return;
+    }
+    go(index + 1);
+  });
+  rail.forEach(function (button) {
+    button.addEventListener("click", function () {
+      var id = button.getAttribute("data-go");
+      var n = slides.findIndex(function (slide) { return slide.id === id; });
+      if (n >= 0) go(n);
+    });
+  });
+  document.body.addEventListener("click", function (event) {
+    var jump = event.target.closest("[data-jump]");
+    if (!jump) return;
+    var n = slides.findIndex(function (slide) { return slide.id === jump.getAttribute("data-jump"); });
+    if (n >= 0) go(n);
+  });
+  document.addEventListener("keydown", function (event) {
+    var tag = document.activeElement && document.activeElement.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === "PageDown") {
+      event.preventDefault();
+      go(index + 1);
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "PageUp") {
+      event.preventDefault();
+      go(index - 1);
+    } else if (event.key === "Home") {
+      go(0);
+    } else if (event.key === "End") {
+      go(slides.length - 1);
+    }
+  });
+
+  var touchX = null;
+  var touchY = null;
+  var stage = document.getElementById("stage");
+  stage.addEventListener("touchstart", function (event) {
+    if (event.target.closest("button, a")) { touchX = null; return; }
+    touchX = event.touches[0].clientX;
+    touchY = event.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener("touchend", function (event) {
+    if (touchX == null) return;
+    var dx = event.changedTouches[0].clientX - touchX;
+    var dy = event.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.2) go(index + (dx < 0 ? 1 : -1));
+    touchX = null;
+  }, { passive: true });
+
+  document.querySelectorAll("[data-pick]").forEach(function (group) {
+    var buttons = group.querySelectorAll(".pick, .phase");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (item) {
+          var on = item === button;
+          item.classList.toggle("is-on", on);
+          item.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+        var block = group.closest(".pick-block");
+        if (!block) return;
+        block.querySelectorAll(".detail-pane").forEach(function (pane) {
+          pane.classList.toggle("is-on", pane.id === button.getAttribute("data-panel"));
+        });
+        if (button.getAttribute("data-panel") === "w1" || button.getAttribute("data-panel") === "w2" || button.getAttribute("data-panel") === "w3") {
+          var mocks = {
+            w1: ["LANDLORD", "Property care", "A clear page for owners who want a partner.", "Tell us about the property"],
+            w2: ["BUY & SELL", "Property decisions", "Buy, sell, or talk financing with a next step.", "Request a conversation"],
+            w3: ["MOVE & CLEAR", "Book the job", "Moving, hauling, and cleanouts, on their own page.", "Request this job"]
+          };
+          var copy = mocks[button.getAttribute("data-panel")];
+          document.getElementById("mock-menu").textContent = copy[0];
+          document.getElementById("mock-kicker").textContent = copy[1];
+          document.getElementById("mock-title").textContent = copy[2];
+          document.getElementById("mock-cta").textContent = copy[3];
+        }
+      });
+    });
+  });
+
+  var feeCopy = {
+    refresh: {
+      price: "$500, paid once, for improving the site you already have.",
+      pays: "Design and fix work on the current structure: homepage, navigation, mobile layout, key pages, enquiry flow, a first SEO setup, and speed.",
+      away: "A clearer, faster site that keeps most of what is already there. Choose this when the structure already matches how you sell."
+    },
+    revamp: {
+      price: "$800, paid once, for the build described here.",
+      pays: "A new structure. The extra $300 above the refresh is the rebuild: up to 10 pages and paths that match the range of services.",
+      away: "A site where a landlord, a buyer, and a cleanout request each have a place to land and a way to enquire."
+    }
+  };
+  document.querySelectorAll("[data-fee]").forEach(function (card) {
+    card.addEventListener("click", function () {
+      document.querySelectorAll("[data-fee]").forEach(function (item) {
+        var on = item === card;
+        item.classList.toggle("is-on", on);
+        item.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var copy = feeCopy[card.getAttribute("data-fee")];
+      document.getElementById("fee-price").textContent = copy.price;
+      document.getElementById("fee-pays").textContent = copy.pays;
+      document.getElementById("fee-away").textContent = copy.away;
+    });
+  });
+
+  var plan = { site: "revamp", care: false, seo: false, meta: false, google: false };
+  function money(n) { return "$" + n.toLocaleString("en-US"); }
+  function paintPlan() {
+    var once = plan.site === "revamp" ? 800 : plan.site === "refresh" ? 500 : 0;
+    var month = (plan.care ? 100 : 0) + (plan.seo ? 350 : 0) + (plan.meta ? 150 : 0) + (plan.google ? 200 : 0);
+    var gets = [];
+    if (plan.site === "revamp") gets.push("A rebuilt site: up to 10 pages, a section for each core service, forms, testimonials, service areas, a first SEO setup, and speed work.");
+    if (plan.site === "refresh") gets.push("A refreshed site: stronger homepage, clearer navigation, mobile fixes, better enquiry flow, improved key pages, a first SEO setup, and speed work.");
+    if (plan.care) gets.push("Monthly care after launch: updates, security checks, and performance.");
+    if (plan.seo) gets.push("Monthly search work at the starting scope: keywords, pages, Google Business Profile, local content, technical checks, and a progress review.");
+    if (plan.meta) gets.push("Meta campaign management for the services you choose. The ad budget is extra and paid to Meta.");
+    if (plan.google) gets.push("Google Ads management for the searches you want. The ad budget is extra and paid to Google.");
+    if (!gets.length) gets.push("Select a website option or a monthly line. The total and the list update here.");
+    document.getElementById("once").textContent = money(once);
+    document.getElementById("month").textContent = money(month);
+    document.getElementById("gets").innerHTML = gets.map(function (item) { return "<li>" + item + "</li>"; }).join("");
+    var advice;
+    if (plan.site === "revamp" && !plan.seo && !plan.meta && !plan.google) {
+      advice = "This is the start we recommend. The new site explains each service. Search and ads can begin once those pages are live.";
+    } else if (plan.site === "revamp") {
+      advice = "The revamp is the foundation. We would launch the site first, then start the monthly work so visits land on the new pages.";
+    } else if (plan.site === "refresh" && (plan.meta || plan.google)) {
+      advice = "A refresh plus ads can run. The ads land on a cleaner version of the current structure. The revamp is the stronger destination if the services still feel crowded.";
+    } else if (plan.site === "refresh") {
+      advice = "A refresh is the right fee when you want to keep most of the current site and make it clearer, faster, and easier on a phone.";
+    } else if (plan.seo || plan.meta || plan.google) {
+      advice = "Marketing can point at the website you have today. A rebuilt or refreshed destination usually makes the same monthly spend more useful.";
+    } else if (plan.care) {
+      advice = "Care looks after a site that is already live. If we are also building, this starts after launch.";
+    } else {
+      advice = "Choose a website option, a monthly line, or both. This is a way to see the shape before the call.";
+    }
+    if (plan.seo) advice += " Search is a starting price and can change once services, towns, and the amount of work are agreed.";
+    if (plan.meta || plan.google) advice += " The platform ad budget is not in the monthly total above.";
+    document.getElementById("advice").textContent = advice;
+  }
+  document.getElementById("choices").addEventListener("click", function (event) {
+    var button = event.target.closest("[data-plan]");
+    if (!button) return;
+    var key = button.getAttribute("data-plan");
+    if (key === "refresh" || key === "revamp") {
+      plan.site = plan.site === key ? "none" : key;
+    } else {
+      plan[key] = !plan[key];
+    }
+    document.querySelectorAll("[data-plan]").forEach(function (item) {
+      var name = item.getAttribute("data-plan");
+      var on = name === "refresh" || name === "revamp" ? plan.site === name : !!plan[name];
+      item.classList.toggle("is-on", on);
+      item.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    paintPlan();
+  });
+  paintPlan();
+
+  document.querySelectorAll(".faq-q").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var item = button.parentElement;
+      var willOpen = !item.classList.contains("open");
+      document.querySelectorAll(".faq-item").forEach(function (other) {
+        other.classList.remove("open");
+        other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) {
+        item.classList.add("open");
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  var startId = (location.hash || "").slice(1);
+  var start = slides.findIndex(function (slide) { return slide.id === startId; });
+  go(start >= 0 ? start : 0);
+})();
+</script>
+</body>
+</html>
